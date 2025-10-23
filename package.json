@@ -1,0 +1,14 @@
+{
+  "name": "tagum_city_hall",
+  "version": "1.0.0",
+  "description": "Tagum City New City Hall - Serbisyo Para sa Katawhan Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "City Government of Tagum",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

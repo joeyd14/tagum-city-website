@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tagum City New City Hall</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    html {
+      scroll-behavior: smooth; /* smooth scroll between sections */
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Sticky Navbar at Top -->
+  <nav class="navbar sticky">
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#mayor">Mayor</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ✅ Header Section (no longer fixed) -->
+  <header class="header">
+    <div class="header-top">
+      <h1>Tagum City New City Hall</h1>
+      <p>Serbisyo Para sa Katawhan</p>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero fade-in">
+    <img src="/images/cityhall.jpg" alt="Tagum City Hall" />
+    <div class="hero-text">
+      <h2>Tagum City New City Hall</h2>
+      <p>Serbisyo Para sa Katawhan</p>
+    </div>
+  </section>
+
+  <!-- Welcome Section -->
+  <section id="about" class="welcome reveal">
+    <h2>Welcome to Tagum City Government</h2>
+    <p>
+      Under the leadership of Mayor Rey T. Uy, Tagum City continues to grow with
+      transparency, innovation, and community service.
+    </p>
+  </section>
+
+  <!-- Mayor's Section -->
+  <section id="mayor" class="mayor-section reveal">
+    <div class="mayor-card">
+      <img src="/images/mayor-uy.jpeg" alt="Mayor Rey T. Uy" class="mayor-image" />
+      <div class="mayor-message">
+        <h2>Message from the Mayor</h2>
+        <h3>Hon. Rey T. Uy</h3>
+        <p>
+          Greetings from the City Government of Tagum! Together, we continue to build
+          a city that values transparency, innovation, and public service.
+          <br /><br />
+          "Serbisyo Para sa Katawhan" remains our guiding principle as we strive for
+          inclusive growth and community development. Daghang salamat sa inyong suporta!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services reveal">
+    <h2>Our Services</h2>
+    <p class="subtitle">Accessible services for the People of Tagum</p>
+    <div class="service-container">
+      <div class="service-box">
+        <h3>📝 Permits & Licensing</h3>
+        <p>
+          Apply for business permits, clearances, and other official documents with ease and efficiency.
+        </p>
+      </div>
+      <div class="service-box">
+        <h3>🏥 Health & Wellness</h3>
+        <p>
+          Providing health services, programs, and information to ensure a healthy Tagumeño community.
+        </p>
+      </div>
+      <div class="service-box">
+        <h3>💼 Business Support</h3>
+        <p>
+          Encouraging local entrepreneurship and investment opportunities across the city.
+        </p>
+      </div>
+      <div class="service-box">
+        <h3>🌳 Tourism & Culture</h3>
+        <p>
+          Showcasing Tagum’s rich culture, festivals, and local attractions for visitors and residents alike.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section reveal">
+    <h2>Contact Us</h2>
+    <p>For inquiries, visit the Tagum City New City Hall or reach us through our official channels.</p>
+    <p>Email: info@tagumcity.gov.ph | Phone: (084) 123-4567</p>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>
+      © 2025 City Government of Tagum | Developed by
+      <span class="joey">Joey ❤️</span> with the People of Tagum under the leadership of
+      <span class="mayor">Mayor Rey T. Uy</span>
+    </p>
+  </footer>
+
+  <!-- ✅ JS Section -->
+  <script>
+    /* Scroll reveal effect */
+    const reveals = document.querySelectorAll(".reveal");
+    function revealOnScroll() {
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const revealPoint = 150;
+
+        if (elementTop < windowHeight - revealPoint) {
+          reveals[i].classList.add("active");
+        } else {
+          reveals[i].classList.remove("active");
+        }
+      }
+    }
+    window.addEventListener("scroll", revealOnScroll);
+
+    /* Hero fade-in */
+    window.addEventListener("load", () => {
+      document.querySelector(".fade-in").classList.add("show");
+    });
+
+    /* Active navbar link highlight */
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".navbar a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 150;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href").includes(current)) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

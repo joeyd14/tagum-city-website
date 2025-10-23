@@ -1,0 +1,285 @@
+/* === General Reset === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background-color: #fff;
+  color: #222;
+  padding-top: 80px; /* space for fixed navbar only */
+}
+
+/* === Header (scrolls normally) === */
+.header {
+  text-align: center;
+  background: linear-gradient(to bottom, #008000, #004d00);
+  color: white;
+  position: relative; /* not fixed anymore */
+  width: 100%;
+  z-index: 1;
+  padding: 40px 10px;
+}
+
+.header-top h1 {
+  font-size: 2em;
+}
+
+.header-top p {
+  font-style: italic;
+  margin-top: 5px;
+}
+
+/* === Sticky Navbar === */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: #004d00;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 12px 0;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: #ffd700;
+  border-bottom: 2px solid #ffd700;
+}
+
+/* === Hero Section === */
+.hero {
+  position: relative;
+  text-align: center;
+  color: white;
+}
+
+.hero img {
+  width: 100%;
+  height: 90vh;
+  object-fit: cover;
+  filter: brightness(60%);
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero-text h2 {
+  font-size: 3em;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.hero-text p {
+  font-size: 1.3em;
+  margin-top: 10px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* === Welcome Section === */
+.welcome {
+  text-align: center;
+  padding: 80px 20px;
+  background: #ffffff;
+}
+
+.welcome h2 {
+  color: #004d00;
+  margin-bottom: 15px;
+}
+
+.welcome p {
+  font-size: 1.1em;
+  color: #333;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* === Mayor's Section === */
+.mayor-section {
+  background: #f4f4f4;
+  padding: 80px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mayor-card {
+  display: flex;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  width: 80%;
+  max-width: 900px;
+  transition: transform 0.3s ease;
+}
+
+.mayor-card:hover {
+  transform: translateY(-5px);
+}
+
+.mayor-image {
+  width: 40%;
+  height: auto;
+  object-fit: cover;
+}
+
+.mayor-message {
+  padding: 30px;
+  width: 60%;
+  text-align: left;
+}
+
+.mayor-message h2 {
+  color: #004d00;
+  margin-bottom: 10px;
+}
+
+.mayor-message h3 {
+  color: #e0a800;
+  margin-bottom: 15px;
+}
+
+.mayor-message p {
+  color: #333;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+/* === Services Section === */
+.services {
+  background-color: #ffffff;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.services h2 {
+  color: #004d00;
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.services .subtitle {
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 1.1em;
+}
+
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+.service-box {
+  background: #f8fff8;
+  border: 2px solid #00800033;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.service-box:hover {
+  background: #e6ffe6;
+  transform: translateY(-5px);
+}
+
+.service-box h3 {
+  color: #004d00;
+  margin-bottom: 10px;
+}
+
+.service-box p {
+  color: #333;
+  line-height: 1.5;
+}
+
+/* === Contact Section === */
+.contact-section {
+  background-color: #f8fff8;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact-section h2 {
+  color: #004d00;
+  margin-bottom: 15px;
+}
+
+.contact-section p {
+  color: #333;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+/* === Footer === */
+.footer {
+  background-color: #004d00;
+  color: white;
+  text-align: center;
+  padding: 15px 10px;
+  font-size: 0.95em;
+}
+
+.footer .joey {
+  color: #ff4444;
+  font-weight: bold;
+}
+
+.footer .mayor {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+/* === Scroll Animations === */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === Hero fade-in === */
+.fade-in {
+  opacity: 0;
+  transition: opacity 2s ease-in;
+}
+
+.fade-in.show {
+  opacity: 1;
+}
+
+.header.scrolled {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.3s ease;
+}
